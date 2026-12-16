@@ -1,0 +1,76 @@
+(you need to have Python 3.12 installed on your PC)
+
+---------------------------------------------------
+                   Trivia
+
+Long story short, this patch breaks <secret value> obfuscation system
+from 12.0.7 wow client and allows user addons to read secret combat data
+the main limit is that your new addons can't depend on combat log data like
+in pre-Midnight wow's but instead they need to depend on unlocked secret values
+
+You can not use addons like BetterBlizzPlates or BetterBlizzFrames
+because this patch breaks native UI frames and plates so these addons
+wont work, so I build replacement for frames and plates, addons included
+
+---------------------------------------------------
+
+1. place fix_addons.py script anywhere, example on your desktop
+2. open CMD window and type: cd desktop
+3. open firestorm wow, login, enter your character and wait for game to load
+4. go back to CMD window and type: python fix_addons.py 0
+5. go back in wow and type: /reload
+
+Enjoy your addons
+
+To change positions of UI elements in game do /fw edit
+
+to toggle on/off arena mode, change DR icons or make other configurations to addon do /fw config
+
+---------------------------------------------------
+
+fixing / improving addon (don't worry, you don't need to write a single line of code)
+
+free ChatGPT gets the job done just fine, but you need to be logged in because without account you can't upload files
+
+zip and upload the addon itself (folder named FirestormWaittnbleed) then as reference from dev folder you can upload game combat data files: arena-recorded-data.lua, bg-recorded-data.lua, npc-recorded-data.lua
+
+because telling chatgpt "fix addon, make no mistakes" won't really achieve anything, you need to provide chatgpt with all data it needs in order to understand what has to be done
+
+provide it with data recording lua files, and provide it with addon file itself, also when describing changes/fixes you want made to addon keep it one change request per prompt, and repeat
+
+also in case you need different data for different classes, or different combat encounters you need to create a new lua data file for your given situation, how to do so?
+
+in dev folder you have addon SecretGateTest just copy the folder and put it in your game addons folder, and to use this data recorder
+
+1. setup the scenario where combat will produce data you need for your addon modification
+
+2. before it starts type /sgt start
+
+3. play while the data recorder captures all combat states in your combat context
+
+4. when you capture what you need type /sgt stop
+
+5. then type /reload so the addon will save recorded data
+
+6. the data recording will be located in YourWoWGameFolder/WTF/Account/YourEmail/SavedVariables/SecretGateTest.lua
+
+7. copy this file to your desktop and rename it to what the data recorded represents, example: raid-boss-lich-king-data.lua
+
+8. upload that file to chatgpt so it can proceed with creating you combat helper used for that specific boss fight in PVE
+
+9. try not to record for to long and capture non needed data because the file can get to big for chat to just paste text, also for text data that is smaller than 4mb don't waste your daily file upload limit
+instead paste the text to https://ctxt.io/ then just paste the link with data to chatgpt
+
+10. when improving addon keep in mind that the starting version of addon name is 1.53.0 so the version it gives you with improvements should be named 1.54.0
+so you get the point, then you continue with prompts, ok 1.54.0 is good but it lacks this, or this doesn't work properly, describe what you want and request version 1.55.0 with fixes
+and repeat until you eventually get the version of addon containing improvements and fixes that you need, don't be vague always be very specific with prompts what you need AI to do,
+its always better to spend 5-10 minutes thinking about details and give AI one good prompt and get a proper code change you requested, than spending hours with vague prompts that won't do anything
+
+11. Be patient, sometimes you won't be able to get what you need immediately, sometimes it can take a day or two, but always keep in mind AI can do it, its just your prompts that suck
+
+12. Just advice for prompts, always keep in mind that chatgpt can't read your mind, and can't read the information on your computer that you didn't give to it, so in every prompt make sure you
+you made fat detailed and specific descriptions of what you need done, and always make sure you provide combat or whatever data that represents game state happening so AI can know how to implement your changes
+
+13. Also keep in mind that combat log data is mostly useless in Midnight because that is what old addons depended on, what you depend on now is that your addons have access to <secret value> variables
+be specific so chatgpt knows not to build logic on combat log data, but addon LUA API data from secret value fields, in case you want to upload a existing addon from older game version as logic reference
+and ask chatgpt to recreate functionality of that old addon onto new Midnight patched API
